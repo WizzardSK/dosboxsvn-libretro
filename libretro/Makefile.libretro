@@ -159,7 +159,7 @@ else ifeq ($(platform), wiiu)
 	STATIC_LINKING = 1
 else ifeq ($(platform), libounce)
 	# Nintendo Switch 2 (libounce): a shared object, made into an NRO by
-	# elf2nro; the interpreter only (the libnx dynarec uses libnx's Jit)
+	# elf2nro; the dynrec writes its code through libounce's Jit (as on libnx)
 	include $(DEVKITPRO)/libounce/switch2_cpu.mk
 	CC = $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc
 	CXX = $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-g++
